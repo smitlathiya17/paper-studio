@@ -18,6 +18,16 @@ async function doc(widths) {
  assert.deepEqual(await Promise.all(a.getPageIndices().map(i=>widths([{doc:a,pages:[i]}]))),[[321],[322],[323]]);
  for (const s of ['', '4', '3–1','0','1,,2']) assert.throws(()=>parseRanges(s,3));
  await assert.rejects(()=>e.load(Buffer.from('not a PDF')));
+ const fa={doc:await doc([101,102,103,104])}, fb={doc:await doc([201,202,203])};
+ const cards=f=>f.doc.getPageIndices().map(index=>({file:f,index}));
+ const initial=[...cards(fa),...cards(fb)];
+ const first=e.move(initial,5,e.before(initial,5,0));
+ const b3=first.findIndex(x=>x.file===fb&&x.index===2),a4=first.findIndex(x=>x.file===fa&&x.index===3);
+ const interleaved=e.move(first,b3,e.before(first,b3,a4));
+ assert.deepEqual(await widths(e.bundle(interleaved)),[202,101,102,103,203,104,201]);
+ assert.deepEqual(await widths(e.bundle(e.move(interleaved,4,4))),[202,101,102,203,103,104,201]);
+ assert.deepEqual(await widths(e.bundle(e.move(interleaved,0,interleaved.length))),[101,102,103,203,104,201,202]);
+ assert.throws(()=>e.move(interleaved,0,0));
  assert.equal(a.getPageCount(),3);
  console.log('Passed: merge order, extraction, group split, individual split, invalid inputs, originals unchanged.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
