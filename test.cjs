@@ -1,0 +1,23 @@
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { PDFDocument } = require(path.resolve(process.argv[2]));
+const { create, parseRanges } = require('./engine.js');
+const e = create(PDFDocument);
+async function doc(widths) {
+ const pdf = await PDFDocument.create();
+ for (const width of widths) pdf.addPage([width, 500]);
+ return e.load(await pdf.save());
+}
+(async () => {
+ const a = await doc([321, 322, 323]), b = await doc([411, 412]);
+ const widths = async entries => (await e.load(await e.combine(entries))).getPages().map(p=>p.getWidth());
+ assert.deepEqual(await widths([{doc:b,pages:b.getPageIndices()},{doc:a,pages:a.getPageIndices()}]),[411,412,321,322,323]);
+ const groups = parseRanges('3, 1–2',3);
+ assert.deepEqual(await widths([{doc:a,pages:groups.flat()}]),[323,321,322]);
+ assert.deepEqual(await Promise.all(groups.map(pages=>widths([{doc:a,pages}]))),[[323],[321,322]]);
+ assert.deepEqual(await Promise.all(a.getPageIndices().map(i=>widths([{doc:a,pages:[i]}]))),[[321],[322],[323]]);
+ for (const s of ['', '4', '3–1','0','1,,2']) assert.throws(()=>parseRanges(s,3));
+ await assert.rejects(()=>e.load(Buffer.from('not a PDF')));
+ assert.equal(a.getPageCount(),3);
+ console.log('Passed: merge order, extraction, group split, individual split, invalid inputs, originals unchanged.');
+})().catch(e=>{console.error(e);process.exitCode=1;});
