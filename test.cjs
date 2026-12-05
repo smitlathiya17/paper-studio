@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { PDFDocument } = require(path.resolve(process.argv[2]));
+const { PDFDocument, degrees } = require(path.resolve(process.argv[2]));
 const { create, parseRanges } = require('./engine.js');
 const e = create(PDFDocument);
 async function doc(widths) {
@@ -28,6 +28,15 @@ async function doc(widths) {
  assert.deepEqual(await widths(e.bundle(e.move(interleaved,4,4))),[202,101,102,203,103,104,201]);
  assert.deepEqual(await widths(e.bundle(e.move(interleaved,0,interleaved.length))),[101,102,103,203,104,201,202]);
  assert.throws(()=>e.move(interleaved,0,0));
+ const current=await doc([211,212,213,214]);
+ current.getPage(3).setRotation(degrees(90));
+ const result=await e.load(await e.organize(current,[{index:2,turn:270},{index:0,turn:90},{index:0,turn:0},{index:3,turn:90}],degrees));
+ assert.deepEqual(result.getPages().map(p=>p.getWidth()),[213,211,211,214]);
+ assert.deepEqual(result.getPages().map(p=>p.getRotation().angle),[270,90,0,180]);
+ assert.equal(current.getPage(0).getRotation().angle,0);
+ assert.equal(current.getPage(3).getRotation().angle,90);
+ assert.equal(current.getPageCount(),4);
+ await assert.rejects(()=>e.organize(current,[],degrees));
  assert.equal(a.getPageCount(),3);
- console.log('Passed: merge order, extraction, group split, individual split, invalid inputs, originals unchanged.');
+ console.log('Passed: merge order, extraction, group split, individual split, invalid inputs, independent duplicate rotation, original rotations, originals unchanged.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

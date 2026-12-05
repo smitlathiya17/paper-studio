@@ -16,6 +16,7 @@ function move(items,from,position){
 }
 function before(items,from,target){if(from===target)return from+1;return target+(from<target?0:1);}
 function bundle(sequence){const out=[];for(const {file,index} of sequence){const last=out.at(-1);if(last?.doc===file.doc)last.pages.push(index);else out.push({doc:file.doc,pages:[index]});}return out;}
+function normalize(angle){return ((angle%360)+360)%360;}
 function create(PDFDocument){
  async function combine(entries){
   const out=await PDFDocument.create();
@@ -24,7 +25,18 @@ function create(PDFDocument){
   }
   return out.save();
  }
- return {load:bytes=>PDFDocument.load(bytes,{updateMetadata:false}),combine,parseRanges,move,before,bundle};
+ async function organize(doc,entries,degrees){
+  if(!entries.length)throw Error('Keep at least one page.');
+  const out=await PDFDocument.create();
+  // Copy each distinct page once per output occurrence so duplicates rotate independently.
+  for(const {index,turn=0} of entries){
+   const [page]=await out.copyPages(doc,[index]);
+   if(turn)page.setRotation(degrees(normalize(page.getRotation().angle+turn)));
+   out.addPage(page);
+  }
+  return out.save();
+ }
+ return {organize,load:bytes=>PDFDocument.load(bytes,{updateMetadata:false}),combine,parseRanges,move,before,bundle};
 }
 const lib={create,parseRanges,move,before,bundle};
 if(typeof module==='object'&&module.exports) module.exports=lib;
