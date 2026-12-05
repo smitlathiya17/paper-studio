@@ -1,5 +1,5 @@
 # Paper Studio
-A small, offline-first PDF toolkit. No account, upload, telemetry, or network requests are needed for processing.
+An offline-first toolkit for PDFs, images, and everyday utilities. No account, upload, telemetry, or network requests are needed for processing.
 
 ## Use it
 Open **paper-studio.html** in your browser (download the file first if viewing it on GitHub). Use the included example PDFs to try both modes without using any personal documents.
@@ -38,6 +38,25 @@ Use the **Image tools** workspace to resize an image by pixels, change quality o
 
 **Inspect & Remove Metadata** checks common metadata in supported raster formats and saves a freshly encoded copy. It does not hide visible details or promise anonymity. Re-encoding may change compression or color handling.
 
+**Batch Resize & Convert** applies one size and output format to up to 40 images. Fit within a box without changing proportions, keep the originals’ dimensions, or set exact width and height. Download JPG, PNG, or WebP copies in one ZIP. Files that cannot be decoded or exceed the limits are listed separately.
+
+**Extract Text from Image** reads English printed text from a screenshot or photo. Compare it with the source preview, edit it, then copy it or save a plain-text file. Review important values, especially prices and item numbers. It does not reconstruct tables or read handwriting reliably.
+
+## Utilities, simplified.
+**Unit converter** works offline, shows the result for every unit in the selected category as you type, and lets you copy one result or the whole table. It covers length, mass, temperature, digital storage (SI and IEC), speed, area, volume (US and Imperial), time, pressure, energy, power, and angles. Results are displayed to up to 12 significant digits.
+
+**QR Code Generator** makes offline QR codes from links or plain text (up to 1,000 UTF-8 bytes). It previews the code as you type and exports PNG or SVG. Anyone who scans a code can read its contents. The vendored QR implementation is qrcode-generator 1.4.4 (MIT).
+
+**Compound Interest Calculator** projects a CAD balance, cumulative deposits, and interest by year. Enter a nominal annual rate, compounding frequency, and optional start- or end-of-month contributions. A mathematically equivalent monthly growth rate is used for contributions. This is a fixed-rate projection before taxes, fees, and inflation. Run the projection tests with `node test-interest.cjs`.
+
+**Loan Calculator** estimates a fixed-rate CAD loan with monthly payments. It supports monthly or semiannual interest compounding, optional extra monthly payments toward principal, payoff and interest savings, and a payment-by-payment breakdown. Its estimates exclude fees, insurance and prepayment penalties. Run the tests with `node test-loan.cjs`.
+
+**UPC-A Barcode** calculates the final check digit from 11 digits or validates a full 12-digit UPC-A while retaining leading zeroes. Copy the digits or export a scannable PNG/SVG. Check-digit validation cannot verify product registration or print quality. Run the tests with `node test-upc.cjs`.
+
+**Date & Time Calculator** counts elapsed calendar days and weekdays, adds or subtracts days, and converts local clock times between zones using the browser’s installed time-zone rules. It flags skipped and repeated daylight-saving times. The Age Calculator mode reports calendar years, months, days and total days as of today or a selected date; it uses the last day when a month has no matching birthday date. Weekdays exclude weekends, not holidays. Tests: `node test-datetime.cjs`.
+
+**Vacation Days Calculator** (under Date & Time) totals vacation to book in an inclusive range on a Monday–Friday schedule, excluding weekends and provincial statutory holidays. Covers all ten provinces plus federal labour standards for 2026–2028. Employer dates can be overridden and optional next-weekday substitutes are labelled estimates. Quebec supports its employer-selected Easter holiday. Sources are linked for each jurisdiction. Run `node test-vacation.cjs`.
+
 ## Roadmap
 1. Merge PDFs and Split / Extract (current).
 2. Organize Pages, plus cross-document Merge and Split thumbnails (current).
@@ -46,6 +65,8 @@ Use the **Image tools** workspace to resize an image by pixels, change quality o
 5. Fill & Sign and PDF to Image (current).
 
 ## Rebuild
-Download npm's `pdf-lib@1.17.1` package; extract its `package/dist/pdf-lib.min.js`. Download npm's `pdfjs-dist@4.10.38` package and extract its `package/legacy/build/pdf.min.mjs` and `package/legacy/build/pdf.worker.min.mjs` files. Run `python3 build.py PATH_TO_PDF_LIB_MIN_JS PATH_TO_PDFJS_MJS PATH_TO_PDFJS_WORKER_MJS`. The generated app embeds both dependencies and their licenses; it does not use a CDN.
+Download npm's `pdf-lib@1.17.1` package; extract its `package/dist/pdf-lib.min.js`. Download npm's `pdfjs-dist@4.10.38` package and extract its `package/legacy/build/pdf.min.mjs` and `package/legacy/build/pdf.worker.min.mjs` files. In a separate directory, run `npm pack tesseract.js@6.0.1 tesseract.js-core@6.0.0 @tesseract.js-data/eng@1.0.0`. Leave the three OCR archives intact. Run `python3 build.py PATH_TO_PDF_LIB_MIN_JS PATH_TO_PDFJS_MJS PATH_TO_PDFJS_WORKER_MJS PATH_TO_OCR_ARCHIVE_DIR`. The generated HTML embeds the engines, English OCR model, and licenses; it does not use a CDN.
 
-Run the core tests with `node test.cjs PATH_TO_PDF_LIB_MIN_JS`.
+Run the core tests with `node test.cjs PATH_TO_PDF_LIB_MIN_JS` `node test-batch.cjs`, and `node test-units.cjs`.
+
+Run the QR checks with `node test-qr.cjs`. For independent round-trip decoding, extract `package/dist/jsQR.js` from `npm pack jsqr@1.4.0` and pass its absolute path as the first argument.

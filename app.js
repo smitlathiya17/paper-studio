@@ -51,18 +51,21 @@ function renderPages(){$('pageWork').hidden=!sequence.length;$('resetPages').hid
 function renderSplitPreviews(){renderTiles($('splitPages'),source?cards(source):[],false)}
 renderQueue();controls();
 
-function suite(images){
- $('pdfWorkspace').hidden=images;$('photosWorkspace').hidden=!images;
- $('suitePDF').setAttribute('aria-pressed',String(!images));$('suitePhotos').setAttribute('aria-pressed',String(images));
+const studioWorkspaces={suitePDF:'pdfWorkspace',suitePhotos:'photosWorkspace',suiteUtilities:'utilitiesWorkspace'};
+function suite(selected){
+ for(const [button,pane] of Object.entries(studioWorkspaces)){
+  $(pane).hidden=button!==selected;
+  $(button).setAttribute('aria-pressed',String(button===selected));
+ }
 }
-$('suitePDF').onclick=()=>suite(false);
-$('suitePhotos').onclick=()=>suite(true);
+for(const button of Object.keys(studioWorkspaces))$(button).onclick=()=>suite(button);
 
+const imageTools=['Resize','Crop','Pdf','Mask','Mark','Meta','Batch','Ocr'];
 function imageTool(kind){
- for(const tool of ['Resize','Crop','Pdf','Mask','Mark','Meta']){
+ for(const tool of imageTools){
   const active=kind===tool;
   $('img'+tool+'Pane').hidden=!active;
   $('img'+tool+'Tab').setAttribute('aria-pressed',String(active));
  }
 }
-for(const tool of ['Resize','Crop','Pdf','Mask','Mark','Meta'])$('img'+tool+'Tab').onclick=()=>imageTool(tool);
+for(const tool of imageTools)$('img'+tool+'Tab').onclick=()=>imageTool(tool);
