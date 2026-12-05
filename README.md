@@ -30,7 +30,7 @@ Use the **Image tools** workspace to resize an image by pixels, change quality o
 
 **Crop, rotate & flip** supports free or preset ratios, draggable crop corners, exact pixel coordinates, 90° rotations, and both flip directions. The crop follows the chosen area when you rotate or flip. Export as PNG, JPG, or WebP.
 
-**Images to PDF** combines up to 40 photos or screenshots into a PDF. Reorder or remove thumbnails and choose Letter, A4, or pages sized to the individual images. Each image is centered, never cropped or stretched. All processing stays in your browser. Known limitation: some WebP files with an embedded orientation tag may appear sideways in the PDF. Use Crop, rotate & flip to save an upright PNG or JPG first if needed.
+**Images to PDF** combines up to 40 photos or screenshots into a PDF. Reorder or remove thumbnails and choose Letter, A4, or pages sized to the individual images. Each image is centered, never cropped or stretched. All processing stays in your browser. Embedded WebP rotation and mirror tags are applied to both the thumbnail and the PDF. Run the orientation tests with `node test-webp-orientation.cjs`.
 
 **Blur & Cover** applies blur or opaque rectangles to a fresh image. Use a solid cover for private details. Check the export before sharing; editing does not alter the original.
 
