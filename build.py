@@ -3,6 +3,7 @@ import re
 from base64 import b64encode
 from sys import argv
 from ocr_assets import assets_json, license_text
+from font_assets import font_styles, font_notices
 base = Path(__file__).parent
 if len(argv) != 5:
     raise SystemExit('Usage: build.py PDF_LIB_JS PDFJS_MJS PDFJS_WORKER_MJS OCR_ARCHIVE_DIR')
@@ -76,6 +77,10 @@ html = html.replace('/* VACATION_APP */', (base / 'vacation.js').read_text())
 html = html.replace('<!-- SPLIT_BILL_PANE -->', (base / 'split-bill-pane.html').read_text())
 html = html.replace('/* SPLIT_BILL_ENGINE */', (base / 'split-bill-engine.js').read_text())
 html = html.replace('/* SPLIT_BILL_APP */', (base / 'split-bill.js').read_text())
+html = html.replace('<!-- FONTS_PANE -->', (base / 'fonts-pane.html').read_text())
+html = html.replace('/* FONTS_CSS */', font_styles())
+html = html.replace('/* FONTS_APP */', (base / 'fonts.js').read_text())
+license_notice += font_notices().replace('--','—')
 license_notice += '\n\n' + (base / 'QR-LICENSE.txt').read_text().replace('--', '—')
 license_notice += '\n\nPDF.js (Apache 2.0)\n' + (base / 'PDFJS-LICENSE.txt').read_text().replace('--','—')
 license_notice += '\n\n' + license_text(ocr_archives).replace('--', '—')

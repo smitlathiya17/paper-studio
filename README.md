@@ -72,3 +72,7 @@ Download npm's `pdf-lib@1.17.1` package; extract its `package/dist/pdf-lib.min.j
 Run the core tests with `node test.cjs PATH_TO_PDF_LIB_MIN_JS` `node test-batch.cjs`, and `node test-units.cjs`.
 
 Run the QR checks with `node test-qr.cjs`. For independent round-trip decoding, extract `package/dist/jsQR.js` from `npm pack jsqr@1.4.0` and pass its absolute path as the first argument.
+
+### Fonts (Utilities)
+
+Compare sixteen bundled open fonts with editable sample text, size, weight and colour. Six are openly licensed brand typefaces; other looks are clearly marked as independent alternatives. Added references include Coach, Facebook, Instagram, Burberry and Ferrari. Copy CSS or save the design as a PNG. This does not replace fonts inside a PDF or document. Fonts and sample text remain local; font copyright notices and source checksums are in `fonts-assets/` and in the generated HTML. WOFF copies preserve every original font table, apart from the standard recomputed SFNT checksum in the header.
