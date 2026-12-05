@@ -57,6 +57,8 @@ Use the **Image tools** workspace to resize an image by pixels, change quality o
 
 **Vacation Days Calculator** (under Date & Time) totals vacation to book in an inclusive range on a Monday–Friday schedule, excluding weekends and provincial statutory holidays. Covers all ten provinces plus federal labour standards for 2026–2028. Employer dates can be overridden and optional next-weekday substitutes are labelled estimates. Quebec supports its employer-selected Easter holiday. Sources are linked for each jurisdiction. Run `node test-vacation.cjs`.
 
+**Split Bill Calculator** adds entered taxes and a before- or after-tax tip, then splits the CAD total evenly or proportionally by each person’s subtotal. Shares add up to the exact cent. Run `node test-split-bill.cjs`.
+
 ## Roadmap
 1. Merge PDFs and Split / Extract (current).
 2. Organize Pages, plus cross-document Merge and Split thumbnails (current).

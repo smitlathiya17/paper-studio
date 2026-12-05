@@ -2,7 +2,7 @@
 'use strict';
 const $=id=>document.getElementById('unit'+id), E=PaperUnits;
 const category=$('Category'), value=$('Value'), from=$('From'), rows=$('Rows'), copyAll=$('CopyAll');
-const utilityTools={utilUnitsTab:'unitPane',utilQrTab:'qrPane',utilInterestTab:'interestPane',utilLoanTab:'loanPane',utilUpcTab:'upcPane',utilDateTimeTab:'dateTimePane'};
+const utilityTools={utilUnitsTab:'unitPane',utilQrTab:'qrPane',utilInterestTab:'interestPane',utilLoanTab:'loanPane',utilUpcTab:'upcPane',utilDateTimeTab:'dateTimePane',utilSplitBillTab:'splitBillPane'};
 for(const key of Object.keys(utilityTools)){
  document.getElementById(key).onclick=()=>{
   for(const [button,pane] of Object.entries(utilityTools)){
