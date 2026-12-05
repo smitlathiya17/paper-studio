@@ -57,3 +57,12 @@ function suite(images){
 }
 $('suitePDF').onclick=()=>suite(false);
 $('suitePhotos').onclick=()=>suite(true);
+
+function imageTool(kind){
+ for(const tool of ['Resize','Crop','Pdf','Mask','Mark','Meta']){
+  const active=kind===tool;
+  $('img'+tool+'Pane').hidden=!active;
+  $('img'+tool+'Tab').setAttribute('aria-pressed',String(active));
+ }
+}
+for(const tool of ['Resize','Crop','Pdf','Mask','Mark','Meta'])$('img'+tool+'Tab').onclick=()=>imageTool(tool);
